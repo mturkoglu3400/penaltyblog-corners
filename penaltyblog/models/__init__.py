@@ -1,6 +1,7 @@
 from .base_bayesian_model import BaseBayesianModel  # noqa
 from .bayesian_goal_model import BayesianGoalModel  # noqa
 from .bivariate_poisson import BivariatePoissonGoalModel  # noqa
+from .corners import CornerProbabilityGrid, CornersModel  # noqa
 from .dixon_coles import DixonColesGoalModel  # noqa
 from .football_probability_grid import (  # noqa
     FootballProbabilityGrid,
@@ -12,6 +13,7 @@ from .hierarchical_bayesian_goal_model import (  # noqa
 )
 from .negative_binomial import NegativeBinomialGoalModel  # noqa
 from .poisson import PoissonGoalsModel  # noqa
+from .stacked_corners import StackedCornersModel  # noqa
 from .utils import dixon_coles_weights  # noqa
 from .weibull_copula import WeibullCopulaGoalsModel  # noqa
 from .zero_inf_poisson import ZeroInflatedPoissonGoalsModel  # noqa
@@ -20,6 +22,8 @@ __all__ = [
     "BaseBayesianModel",
     "BayesianGoalModel",
     "BivariatePoissonGoalModel",
+    "CornerProbabilityGrid",
+    "CornersModel",
     "create_dixon_coles_grid",
     "DixonColesGoalModel",
     "FootballProbabilityGrid",
@@ -28,6 +32,7 @@ __all__ = [
     "HierarchicalBayesianGoalModel",
     "NegativeBinomialGoalModel",
     "PoissonGoalsModel",
+    "StackedCornersModel",
     "dixon_coles_weights",
     "WeibullCopulaGoalsModel",
     "ZeroInflatedPoissonGoalsModel",

@@ -77,6 +77,60 @@ An advanced Bayesian model that learns league-wide priors for team strengths.
 - **Weaknesses**: Most computationally intensive model.
 - **Best for**: Professional-grade modeling where capturing uncertainty is critical.
 
+9. Corners Model
+================
+
+Predicts **corner counts** rather than goals. The match total follows a Negative Binomial distribution and is split between the teams with a Beta-Binomial.
+
+- **Strengths**: Captures both the overdispersion of corner counts and the negative correlation between the two teams' corners, which independent models ignore.
+- **Weaknesses**: Team effects on the match total are weak, so total corners stay close to the league average.
+- **Best for**: Most corners, corner handicaps, team corners and total corners markets.
+
+.. code-block:: python
+
+   from penaltyblog.models import CornersModel, dixon_coles_weights
+
+   # FootballData provides corners as `hc` / `ac`; a few matches can lack them
+   train = fixtures.dropna(subset=["hc", "ac"])
+
+   model = CornersModel(
+       train["hc"],
+       train["ac"],
+       train["team_home"],
+       train["team_away"],
+       weights=dixon_coles_weights(train["date"], xi=0.002),
+       shrinkage=15,
+   )
+   model.fit()
+
+   prediction = model.predict("Galatasaray", "Fenerbahce")
+   prediction.total_corners("over", 9.5)
+   prediction.team_corners("home", "over", 4.5)
+   prediction.home_win  # home team takes more corners
+
+10. Stacked Corners Model
+=========================
+
+Combines corner history with **shot history and pre-match odds**. Team strengths are estimated from each source, then a regression trained on past out-of-sample predictions learns how much weight each one deserves.
+
+- **Strengths**: Better calibrated than ``CornersModel``; odds improve the prediction of which team takes more corners.
+- **Weaknesses**: Needs several seasons of data and takes longer to fit.
+- **Best for**: Leagues with shot data, especially when odds for the fixture are known.
+
+.. code-block:: python
+
+   from penaltyblog.models import StackedCornersModel
+
+   model = StackedCornersModel(
+       df["date"], df["team_home"], df["team_away"],
+       df["hc"], df["ac"], df["hs"], df["as"],
+       odds_home=df["avg_h"], odds_away=df["avg_a"],
+   )
+   model.fit(n_jobs=4)
+
+   model.predict("Galatasaray", "Fenerbahce")
+   model.predict("Galatasaray", "Fenerbahce", odds_home=2.10, odds_away=3.40)
+
 Model Comparison
 ================
 

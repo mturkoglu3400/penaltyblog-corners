@@ -7,6 +7,16 @@ Version Numbering
 ``penaltyblog`` follows the SemVer versioning guidelines. For more information,
 see `semver.org <http://semver.org/>`_
 
+Unreleased
+^^^^^^^^^^
+
+* **Models**
+
+  * Added ``CornersModel`` for predicting corner counts, with
+    ``CornerProbabilityGrid`` for total, team and handicap corner markets.
+  * Added ``StackedCornersModel``, which combines corner history with shot
+    history and pre-match odds.
+
 v1.14.0 (2026-12-18)
 ^^^^^^^^^^^^^^^^^^^^^
 
